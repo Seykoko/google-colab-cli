@@ -208,3 +208,14 @@ Feedback and contributions are welcome! Please read [`CONTRIBUTING.md`](./CONTRI
 ## Legal & Privacy
 
 See Colab's [Terms of Service](https://research.google.com/colaboratory/tos_v6.html) and the [Google Privacy Policy](https://policies.google.com/privacy), which apply to usage of this CLI.
+
+
+## iPhone Cloud Control (experimental)
+
+A private Codespaces-hosted browser dashboard for operating this repository's
+Colab CLI is available on the `feature/iphone-cloud-control` branch. It can
+create/list/check/stop Colab sessions and submit Python to a selected session.
+See [`docs/iphone-cloud-control.md`](docs/iphone-cloud-control.md) for setup,
+security requirements, and limitations. Keep the forwarded Codespaces port
+private. This dashboard is experimental and does not provide GPU capacity;
+Google Colab account eligibility, quotas, and availability still apply.
