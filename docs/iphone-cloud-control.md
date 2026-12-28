@@ -37,9 +37,11 @@ In the Codespace Terminal, run:
 colab sessions
 ```
 
-On first use, follow the CLI's Google OAuth flow. Complete sign-in only on
-Google's official page, then paste the one-time authorization code into the
-Codespace terminal when prompted. Never share the code or cached credentials.
+On first use, run the CLI command and follow the authentication instructions
+that the installed CLI actually prints. Complete sign-in only on Google's
+official page. The exact OAuth hand-off depends on the CLI version and runtime;
+do not assume a one-time code flow. Never share authorization codes, tokens,
+or cached credentials.
 
 ## Controls
 
