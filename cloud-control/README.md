@@ -1,26 +1,31 @@
 # Seykoko Cloud Control (starter)
 
-A private mobile-friendly web dashboard that wraps the existing `colab` CLI. The CLI runs on Linux in this container; the actual accelerator is provisioned by Google Colab, not by this web service.
+A private mobile-friendly web dashboard wrapping the existing `colab` CLI. The CLI runs on Linux in this container; the actual accelerator is provisioned by Google Colab, not by this web service.
 
-## Required deployment settings
+## Required secrets and storage
 
-- Deploy this directory as a Docker web service on a trusted host.
-- Attach persistent storage at `/root/.config/colab-cli` so CLI OAuth/session state survives restarts.
-- Set `DASHBOARD_TOKEN` to a long random secret (at least 24 characters).
-- Use HTTPS, restrict access to yourself, and do not expose this service publicly without an access layer.
-- The service must remain running while you use the dashboard.
+- Set `DASHBOARD_TOKEN` to a random secret of at least 24 characters. This protects dashboard API actions.
+- Set `KEYRING_CRYPTFILE_PASSWORD` to a different random secret of at least 24 characters. This encrypts the Google OAuth token saved by the Colab CLI.
+- Set `KEYRING_CRYPTFILE_PATH` to a path on persistent storage. Do not put the encrypted keyring file in the Git repository.
+- Keep the service private and use HTTPS. Never share either secret or Google's one-time authorization code.
 
-## First login
+## GitHub Codespaces quick test
 
-Open the deployed URL on iPhone, enter the dashboard token, choose **Start Google login**, open the Google URL shown in Auth status, approve access, and paste the one-time code into the dashboard. The CLI uses Google's remote copy/paste OAuth flow. Never send the code or token to anyone.
+1. Add both secrets under GitHub Settings → Secrets and variables → Codespaces, and grant access to this repository.
+2. Create a Codespace from the `feature/cloud-control-panel` branch.
+3. Use the repository's devcontainer configuration. It forwards port 8000 privately; only the Codespace owner can access private forwarded ports.
+4. Open the forwarded port URL in Safari. Enter the dashboard token and complete Google OAuth.
+
+Codespaces is suitable for development/testing; the app only works while the Codespace is running. The workspace state is retained by Codespaces, but do not rely on it as a permanent production host.
+
+## Other Docker hosting
+
+Deploy this directory as a Docker web service on a trusted host. Attach persistent storage at `/data`, set the two secrets above, and use HTTPS. A persistent disk is required to retain encrypted Google OAuth tokens and Colab CLI session state. Some hosts only provide persistent disks on paid plans.
 
 ## GPU
 
-Choose a GPU model and start a session. Availability depends on the Google Colab account's subscription, compute balance, and current capacity. Stop the session when finished to release the VM. The dashboard currently exposes session list/create/status/stop and compute usage.
+Choose a GPU model and start a session. Availability depends on the Google Colab account's subscription, compute balance, and current capacity. Stop the session when finished to release the VM.
 
-## Important limitations
+## Security and limitations
 
-- This starter is not deployed by committing it to GitHub. A cloud host and persistent disk still need to be created and authorized by the repository owner.
-- Do not use a shared/public deployment: this API can allocate and terminate Colab sessions.
-- The initial dashboard token is not user authentication; it is a single shared secret. Add an identity-aware access proxy before production use.
-- This is a first integration scaffold and must be tested in the chosen hosting environment before relying on it.
+This is an initial integration scaffold, not a deployed service. The dashboard token is a single shared secret, not full user authentication. Add an identity-aware access proxy before production use. Test OAuth, session lifecycle, persistence, and access controls in the selected host before relying on it.
