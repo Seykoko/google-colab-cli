@@ -1,0 +1,19 @@
+{
+  "name": "Seykoko Cloud Control",
+  "build": {
+    "dockerfile": "../cloud-control/Dockerfile",
+    "context": ".."
+  },
+  "containerEnv": {
+    "KEYRING_CRYPTFILE_PATH": "/workspaces/google-colab-cli/.state/colab-keyring.cfg"
+  },
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": {
+      "label": "Seykoko Cloud Control",
+      "onAutoForward": "openBrowser",
+      "visibility": "private"
+    }
+  },
+  "postStartCommand": "bash -lc 'mkdir -p /workspaces/google-colab-cli/.state && cd /app && (nohup uvicorn app:app --host 0.0.0.0 --port 8000 >/tmp/seykoko-cloud-control.log 2>&1 </dev/null &)'"
+}
